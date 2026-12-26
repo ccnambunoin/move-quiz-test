@@ -1,0 +1,170 @@
+/* 글씨 기준: 문제 28px, 답 26px, 가장 작은 글씨 20px. 단추 높이 88px 이상. */
+:root {
+  --ink: #16243D;
+  --sub: #3E4A61;
+  --yellow: #FFC93C;
+  --yellow-pale: #FFF1C9;
+  --chair: #A87400;
+  --line: #B9C1CE;
+  --paper: #FFFFFF;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+#app {
+  max-width: 30rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, p { margin: 0; }
+/* 오래된 휴대폰은 flex의 gap을 몰라 바깥 여백으로 띄운다 */
+#app > * + * { margin-top: 1.125rem; }
+#app > .push { margin-top: auto; padding-top: 1.125rem; }
+h1 { font-size: 2.125rem; line-height: 1.32; font-weight: 700; letter-spacing: -0.02em; }
+h1:focus { outline: none; }
+h2 { font-size: 1.625rem; line-height: 1.4; font-weight: 700; }
+.question { font-size: 1.75rem; line-height: 1.42; letter-spacing: -0.015em; }
+.lead { font-size: 1.5rem; line-height: 1.5; }
+.small { font-size: 1.25rem; color: var(--sub); }
+.hidden-text {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* 단추 */
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 5.5rem; padding: 0.75rem 1.125rem;
+  border: 3px solid var(--ink); border-radius: 1rem;
+  background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 1.625rem; font-weight: 700; line-height: 1.35;
+  text-align: center; text-decoration: none;
+  cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-main { background: var(--ink); color: var(--paper); }
+.btn:active { background: var(--yellow-pale); color: var(--ink); }
+.btn:focus-visible, a:focus-visible { outline: 5px solid #1F6FEB; outline-offset: 3px; }
+.btn[aria-current="true"] { background: var(--yellow); }
+.text-link {
+  align-self: flex-start; padding: 0.75rem 0; border: 0; background: none;
+  color: var(--sub); font: inherit; font-size: 1.25rem;
+  text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer;
+}
+.stack > * + * { margin-top: 0.875rem; }
+
+/* 첫 화면 위쪽의 노란 면 */
+.cover {
+  margin: -1.25rem -1.25rem 0;
+  padding: 1rem 1.25rem 1.5rem;
+  background: var(--yellow);
+}
+.cover > * + * { margin-top: 0.75rem; }
+.cover .clock { width: min(58vw, 15rem); }
+@media (min-width: 30rem) {
+  .cover { border-radius: 0 0 1.5rem 1.5rem; }
+}
+
+/* 1분 시계판 */
+.clock { position: relative; width: min(82vw, 21rem); margin: 0 auto; }
+.clock::before { content: ""; display: block; padding-top: 100%; }
+.clock-small { width: min(66vw, 16rem); }
+.clock-small .count { font-size: 4.25rem; }
+.clock > svg.ticks { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.ticks line { stroke: var(--ink); stroke-opacity: 0.24; stroke-width: 6; stroke-linecap: round; }
+.ticks line.on { stroke-opacity: 1; }
+.face {
+  position: absolute; top: 17%; right: 17%; bottom: 17%; left: 17%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.count { font-size: 5.5rem; line-height: 1; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.count-unit { font-size: 1.5rem; font-weight: 700; }
+.bump { animation: bump 0.18s ease-out; }
+@keyframes bump { 40% { transform: scale(1.12); } }
+
+/* 움직이는 동안은 화면 전체를 노란색으로 */
+body.moving { background: var(--yellow); }
+.moving #app { align-items: stretch; text-align: center; }
+.moving .btn { background: transparent; }
+.moving .btn:active { background: var(--yellow-pale); }
+.gym-title { min-height: 2.84em; display: flex; align-items: center; justify-content: center; }
+.moving .remain { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 앉은 사람 그림 */
+.figure { width: 100%; height: 100%; }
+.figure .body-line { stroke: var(--ink); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.figure .limb { stroke: var(--ink); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.figure .back-limb { stroke-opacity: 0.45; }
+.figure .head { fill: var(--ink); }
+.figure .chair { stroke: var(--chair); stroke-width: 7; stroke-linecap: round; fill: none; }
+.figure .phone { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.figure g { transform-box: view-box; }
+.fig-phone .arm { transform-origin: 84px 76px; animation: phone 1s ease-in-out infinite alternate; }
+@keyframes phone { from { transform: rotate(16deg); } to { transform: rotate(-26deg); } }
+.fig-arm .arm { transform-origin: 84px 76px; animation: arm 1.7s ease-in-out infinite alternate; }
+@keyframes arm { from { transform: rotate(62deg); } to { transform: rotate(-18deg); } }
+.fig-knee .leg { transform-origin: 84px 118px; animation: knee 1.5s ease-in-out infinite alternate; }
+.fig-knee .leg-back { transform-origin: 84px 118px; animation: knee 1.5s ease-in-out infinite alternate-reverse; }
+@keyframes knee { from { transform: rotate(0); } to { transform: rotate(-24deg); } }
+.fig-heel .leg { transform-origin: 84px 118px; animation: heel-leg 1.3s ease-in-out infinite alternate; }
+.fig-heel .foot { transform-origin: 128px 164px; animation: heel-foot 1.3s ease-in-out infinite alternate; }
+@keyframes heel-leg { from { transform: rotate(0); } to { transform: rotate(-12deg); } }
+@keyframes heel-foot { from { transform: rotate(0); } to { transform: rotate(40deg); } }
+.fig-kick .lower { transform-origin: 128px 118px; animation: kick 1.7s ease-in-out infinite alternate; }
+@keyframes kick { from { transform: rotate(0); } to { transform: rotate(-72deg); } }
+
+/* 참여 날짜 칸 */
+.days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; }
+.days li {
+  min-height: 4rem; display: flex; align-items: center; justify-content: center;
+  border: 3px dashed var(--line); border-radius: 0.75rem;
+  font-size: 1.25rem; font-weight: 700; color: var(--sub);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.days li.done { border: 3px solid var(--ink); background: var(--yellow); color: var(--ink); }
+
+/* 문제 */
+.answer-note { background: var(--yellow-pale); border-radius: 1rem; padding: 1.125rem 1.25rem; }
+.answer-note p + p { margin-top: 0.375rem; }
+.answer-note .verdict { font-size: 1.625rem; font-weight: 700; }
+.choice.is-answer { background: var(--yellow); color: var(--ink); opacity: 1; }
+.choice:disabled { cursor: default; color: var(--ink); }
+.choice.is-rest { border-color: var(--line); color: var(--sub); font-weight: 400; }
+
+/* 직원용 */
+.staff-block > * + * { margin-top: 0.75rem; }
+.staff-block { padding-top: 1.25rem; border-top: 2px solid var(--line); }
+.staff-block .btn { min-height: 4rem; font-size: 1.375rem; }
+.report { font-size: 1.25rem; white-space: pre-line; background: #EEF1F6; border-radius: 0.75rem; padding: 1rem; user-select: text; }
+
+@media (max-height: 40rem) {
+  .cover .clock { width: min(46vw, 11rem); }
+  .clock { width: min(70vw, 17rem); }
+  .clock-small { width: min(46vw, 11rem); }
+  .clock-small .count { font-size: 3.25rem; }
+}
+@media (orientation: landscape) and (max-height: 30rem) {
+  #app { max-width: 44rem; }
+  .clock, .cover .clock { width: 12rem; }
+  .count { font-size: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure g, .bump { animation: none !important; }
+}
+.ready-pic { height: min(22vh, 10rem); background: var(--yellow); border-radius: 1rem; padding: 0.75rem; }
